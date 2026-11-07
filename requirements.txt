@@ -1,0 +1,10 @@
+datasets<4
+transformers
+torch
+scikit-learn
+xgboost
+sentencepiece
+gradio
+google-genai
+pandas
+numpy
