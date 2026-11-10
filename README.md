@@ -7,7 +7,7 @@ character swaps, back-translation, and style-mimicking prompts.
 - [x] GitHub setup
 - [ ] Day 1: baseline detector and attacks
 - [x] Day 2: dataset
-- [ ] Day 3: attack pipeline
+- [x] Day 3: attack pipeline
 - [ ] Day 4: features and classical model
 - [ ] Day 5: fine-tuning and hybrid
 - [ ] Day 6: evaluation
