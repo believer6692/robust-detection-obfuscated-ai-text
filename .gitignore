@@ -220,6 +220,7 @@ __marimo__/
 .env
 *.csv
 !results/*.csv
+!results/*.csv
 *.pt
 *.safetensors
 data/
