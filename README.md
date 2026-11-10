@@ -5,7 +5,7 @@ character swaps, back-translation, and style-mimicking prompts.
 
 ## Status
 - [x] GitHub setup
-- [ ] Day 1: baseline detector and attacks
+- [x] Day 1: baseline detector and attacks
 - [x] Day 2: dataset
 - [x] Day 3: attack pipeline
 - [ ] Day 4: features and classical model
