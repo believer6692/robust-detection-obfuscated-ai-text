@@ -8,7 +8,7 @@ character swaps, back-translation, and style-mimicking prompts.
 - [x] Day 1: baseline detector and attacks
 - [x] Day 2: dataset
 - [x] Day 3: attack pipeline
-- [ ] Day 4: features and classical model
+- [x] Day 4: features and classical model
 - [ ] Day 5: fine-tuning and hybrid
 - [ ] Day 6: evaluation
 - [ ] Day 7: demo and report
