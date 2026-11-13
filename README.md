@@ -45,4 +45,26 @@ The first seven rows use 300 AI and 300 human test texts. The style-mimic row us
 - The clean score of 1.000 is inflated, because the detector was trained on HC3.
 - The defence reverses the same lookalike characters the attack uses, so recovery is partly by design. It still needs testing with other Unicode lookalikes.
 
+
+**Feature detector (XGBoost on stylometric features)**, before and after adding 100 style-mimic rewrites to its training data:
+
+| Attack | AUROC before | AUROC after | AI caught @0.5 before | AI caught @0.5 after | Human flagged before | Human flagged after |
+|---|---|---|---|---|---|---|
+| clean | 0.986 | 0.985 | 92.0% | 92.7% | 6.0% | 6.3% |
+| homoglyph | 0.988 | 0.994 | 96.3% | 98.7% | 6.0% | 6.3% |
+| zero-width | 0.838 | 0.873 | 40.0% | 47.0% | 6.0% | 6.3% |
+| l-to-I swap | 0.983 | 0.983 | 91.0% | 90.7% | 6.0% | 6.3% |
+| typos | 0.984 | 0.984 | 90.0% | 91.7% | 6.0% | 6.3% |
+| paraphrase | 0.968 | 0.967 | 82.7% | 83.3% | 6.0% | 6.3% |
+| back-translation | 0.972 | 0.971 | 86.7% | 87.0% | 6.0% | 6.3% |
+| style-mimic | 0.762 | 0.850 | 8.0% | 24.0% | 4.0% | 5.0% |
+
+The 100 training rewrites come from the training split and do not overlap the test rewrites (0 of 100).
+
+**Findings**
+- The feature detector fails in a different place from RoBERTa: it holds up on character attacks (except zero-width) but misses most style-mimic rewrites.
+- Training on 100 rewrites raises style-mimic detection from 8% to 24% without raising false positives, but most rewrites are still missed.
+- The two detectors fail in opposite places, which motivates the hybrid in Day 5.
+
 **Hybrid detector (features + fine-tuned model):** added later.
+
